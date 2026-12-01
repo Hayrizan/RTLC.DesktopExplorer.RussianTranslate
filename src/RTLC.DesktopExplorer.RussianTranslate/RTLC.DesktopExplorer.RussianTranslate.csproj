@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RTLC.DesktopExplorer.RussianTranslate</AssemblyName>
     <RootNamespace>RTLC.DesktopExplorer.RussianTranslate</RootNamespace>
-    <Version>0.10.297</Version>
+    <Version>0.10.298</Version>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <BepInExDir Condition="'$(BepInExDir)' == ''">$(GameDir)\BepInEx</BepInExDir>
     <PluginInstallDir Condition="'$(PluginInstallDir)' == ''">$(BepInExDir)\plugins\RTLC.DesktopExplorer.RussianTranslate</PluginInstallDir>

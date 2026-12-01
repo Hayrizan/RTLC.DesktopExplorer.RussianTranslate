@@ -56,7 +56,7 @@ namespace RTLC.DesktopExplorer.RussianTranslate
             input = RussianShellInputAliases.MapYesNo(input, LocalizationSettings.SelectedLocale?.Identifier.Code);
     }
 
-    [HarmonyPatch(typeof(global::Program.Terminal.CommandListeners.GenericShellMenuCmdListener), "HandleInput")]
+    [HarmonyPatch(typeof(global::Program.Terminal.CommandListeners.GenericShellMenuCmdListener), "HandlePasswordInput")]
     internal static class RussianShellPasswordAliasPatch
     {
         private static void Prefix(ref string input) =>

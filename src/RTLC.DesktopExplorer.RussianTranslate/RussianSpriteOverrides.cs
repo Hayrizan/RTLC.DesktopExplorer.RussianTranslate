@@ -101,6 +101,7 @@ namespace RTLC.DesktopExplorer.RussianTranslate
             ["datarain_maskB"] = "datarain_maskB.png",
             ["DareToSayMyNameBMP"] = "DareToSayMyNameBMP.png",
             ["encryptInstructions"] = "encryptInstructions.png",
+            ["torn-note"] = "torn-note.png",
             ["VS_posters_poster_L_1_BaseMap"] = "VS_posters_poster_L_1_BaseMap.png",
             ["VS_posters_Poster_A_BaseMap"] = "VS_posters_Poster_A_BaseMap.png",
             ["VS_posters_Poster_B_BaseMap"] = "VS_posters_Poster_B_BaseMap.png",
