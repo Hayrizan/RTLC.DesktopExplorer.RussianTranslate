@@ -16,7 +16,7 @@ using Utils;
 
 namespace RTLC.DesktopExplorer.RussianTranslate
 {
-    [BepInPlugin(Guid, "Desktop Explorer — Русский перевод", "0.10.298")]
+    [BepInPlugin(Guid, "Desktop Explorer — Русский перевод", "0.10.299")]
     [BepInProcess("DesktopExplorer.exe")]
     public sealed class Plugin : BaseUnityPlugin
     {

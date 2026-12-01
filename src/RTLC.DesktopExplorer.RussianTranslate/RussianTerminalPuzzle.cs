@@ -88,6 +88,32 @@ namespace RTLC.DesktopExplorer.RussianTranslate
         internal static string NormalizeMenuInput(string input, string localeCode) =>
             localeCode == Plugin.RussianCode ? input?.Trim() : input;
 
+        internal static (string command, string arguments) NormalizeTowerInput(
+            (string command, string arguments) parsed, string localeCode)
+        {
+            if (localeCode != Plugin.RussianCode)
+                return parsed;
+
+            if (string.Equals(parsed.command, "ещё", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(parsed.command, "еще", StringComparison.OrdinalIgnoreCase))
+            {
+                if (string.Equals(parsed.arguments, "помощь", StringComparison.OrdinalIgnoreCase))
+                    return ("ещё_помощь", string.Empty);
+            }
+
+            string argument = parsed.arguments.ToLowerInvariant();
+            return argument switch
+            {
+                "левая комната" or "правая комната" or
+                "левый баннер" or "правый баннер" or "средний баннер" or
+                "левое знамя" or "правое знамя" or "среднее знамя" or
+                "шахматная доска" or "шахматную доску" or "шахматной доске" or "шахматной доски" or
+                "магический круг" or "магического круга" or "ещё помощь" or "еще помощь" =>
+                    (parsed.command, argument.Replace(' ', '_')),
+                _ => parsed
+            };
+        }
+
         internal static string NormalizeChronoRestoreArgument(string input, string localeCode)
         {
             if (localeCode != Plugin.RussianCode || string.IsNullOrWhiteSpace(input))
@@ -106,6 +132,15 @@ namespace RTLC.DesktopExplorer.RussianTranslate
             if (!aliases.Exists(value => string.Equals(value, alias, StringComparison.OrdinalIgnoreCase)))
                 aliases.Add(alias);
         }
+    }
+
+    [HarmonyPatch(typeof(global::Program.Terminal.TerminalUtils),
+        nameof(global::Program.Terminal.TerminalUtils.GetCommandString))]
+    internal static class RussianTowerInputSpacingPatch
+    {
+        private static void Postfix(ref (string command, string arguments) __result) =>
+            __result = RussianTerminalPuzzleAliases.NormalizeTowerInput(__result,
+                LocalizationSettings.SelectedLocale?.Identifier.Code);
     }
 
     [HarmonyPatch(typeof(LocalizedTerminalParameter), nameof(LocalizedTerminalParameter.Matches))]
